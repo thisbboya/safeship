@@ -1,41 +1,43 @@
-# SafeShip
+# safeship
 
-**Is your vibe-coded app leaking?** Paste a link. SafeShip finds the mistakes AI app builders make most, and gives you a prompt to fix them.
+Paste a link to your app and it tells you if you've leaked API keys or left your Supabase tables open.
 
-Live: https://safeship.safeship.workers.dev
+https://safeship.safeship.workers.dev
 
-## What it checks
-- **Secret keys shipped to the browser:** OpenAI, Anthropic, Groq, OpenRouter, Google, Stripe and Paystack secret keys, AWS, GitHub, Resend, private keys.
-- **Supabase `service_role` key in the frontend.** This key ignores Row Level Security.
-- **Open Supabase tables and public buckets:** tables anyone can read with your public anon key. Runs only after you prove the site is yours.
-- **Hygiene:** HTTPS, Content-Security-Policy, clickjacking protection, public source maps.
+I built this after seeing how many Lovable/Bolt apps ship with a service_role key in the JS bundle, or with RLS turned off (see CVE-2025-48757). gitleaks and TruffleHog scan your repo. This looks at the deployed site, which is what everyone else can actually see.
 
-Every result comes with a plain-English fix and a **"Fix it with AI"** prompt for Lovable, Bolt, v0, Cursor or Claude Code.
+## What it looks for
 
-## Why
-- **CVE-2025-48757:** many Lovable apps shipped Supabase tables without working Row Level Security.
-- **Escape.tech:** scans of thousands of vibe-coded apps found hundreds of leaked secrets.
-- **Existing scanners:** tools like gitleaks and TruffleHog check repositories. SafeShip checks the app people actually use.
+- secret keys in the page or its JS: OpenAI, Anthropic, Groq, OpenRouter, Google, Stripe, Paystack, AWS, GitHub, Resend, private keys
+- a Supabase `service_role` key in the frontend (it skips RLS)
+- Supabase tables and storage buckets anyone can read with your anon key (only after you prove the site is yours, see below)
+- the basics: HTTPS, CSP, clickjacking headers, public source maps
 
-## Safe by design
-- **Read-only.** It never writes, deletes or changes anything.
-- **Proof of ownership for database checks.** You publish a signed token at `/.well-known/safeship.txt`.
-- **Counts only.** For open tables it reports that rows are readable, never the rows. Found keys are masked.
-- **No private networks.** IPs, localhost and custom ports are refused. Scans are limited to 10 a minute per person.
+Each finding has a short explanation and a prompt you can paste into Lovable, Bolt, Cursor etc. to fix it.
 
-## Run your own (free)
+## What it doesn't do
+
+It only reads. Nothing gets written or deleted. For open tables it tells you rows are readable but never shows the rows, and any key it finds is masked.
+
+The table check needs a token at `/.well-known/safeship.txt` on your site, so you can't use it to poke at someone else's database. It also won't scan IPs, localhost or odd ports, and there's a limit of 10 scans a minute.
+
+## Run it yourself
+
+Runs on the Cloudflare Workers free plan. No database.
+
 ```
 npm install
 npx wrangler secret put TOKEN_SECRET   # any long random string
 npx wrangler deploy
 ```
-It runs on the Cloudflare Workers free plan. There is no database.
 
-## Develop
+Dev:
+
 ```
 npm test
 npx wrangler dev
 ```
 
 ## License
+
 MIT
