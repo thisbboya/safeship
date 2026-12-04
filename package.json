@@ -1,0 +1,9 @@
+{
+  "name": "safeship",
+  "version": "0.1.0",
+  "description": "Find leaked API keys, open Supabase tables and public buckets in vibe-coded apps. Read-only.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "vitest run", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "@cloudflare/workers-types": "^4.20251201.0", "typescript": "^5.9.0", "vitest": "^3.2.0", "wrangler": "^4.50.0" }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeShip: check your vibe-coded app for leaks</title>
+<meta name="description" content="Paste your app's link. SafeShip finds leaked API keys, open Supabase tables and public buckets, then gives you a fix prompt for Lovable, Cursor or Claude Code. Free and open source.">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>SafeShip</div>
+  <a class="link" href="https://github.com/thisbboya/safeship">GitHub</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Is your app leaking?</h1>
+    <p class="sub">Paste the link to an app you built with Lovable, Bolt, v0, Replit, Cursor or Claude Code. SafeShip looks for the mistakes AI tools make most: secret keys in the browser, Supabase tables anyone can read, public storage buckets.</p>
+    <form id="f" class="card search">
+      <label for="u" class="label">App address</label>
+      <div class="row">
+        <input id="u" name="u" type="text" inputmode="url" autocomplete="url" placeholder="myapp.lovable.app" required>
+        <button id="go" class="btn primary" type="submit">Scan</button>
+      </div>
+      <label class="check"><input id="deep" type="checkbox"> It's my app. Also check which database tables are open <span class="hint">(needs a one-line file on your site)</span></label>
+      <div id="own" class="owner" hidden></div>
+    </form>
+    <p class="note">Read-only. SafeShip never changes anything, never saves your data, and only checks tables after you prove the site is yours.</p>
+  </section>
+
+  <section id="out" class="results" hidden aria-live="polite"></section>
+</main>
+
+<footer class="foot">Free and open source (MIT). Made in Ghana.</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
