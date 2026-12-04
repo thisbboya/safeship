@@ -2,7 +2,7 @@
 
 **Is your vibe-coded app leaking?** Paste a link. SafeShip finds the mistakes AI app builders make most, and gives you a prompt to fix them.
 
-Live: https://safeship.sadickabbeyquaye.workers.dev
+Live: https://safeship.safeship.workers.dev
 
 ## What it checks
 - **Secret keys shipped to the browser:** OpenAI, Anthropic, Groq, OpenRouter, Google, Stripe and Paystack secret keys, AWS, GitHub, Resend, private keys.
